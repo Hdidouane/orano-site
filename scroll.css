@@ -1,0 +1,66 @@
+/* ---- scroll-aware behaviour. Everything stays visible without JavaScript. ---- */
+
+/* hero phone: moves with scroll (--p runs 0 to 1) */
+.showcase{--p:0}
+.phone{transform:translateY(calc(var(--p) * 34px)) rotate(calc(2deg - var(--p) * 7deg)) scale(calc(1 + var(--p) * .05));will-change:transform}
+.halo{transform:scale(calc(1 + var(--p) * .25))}
+.orbit{transform:rotate(calc(var(--p) * 220deg))}
+.orbit::after{content:'';position:absolute;right:38px;top:44px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.note-top{transform:translateY(calc(var(--p) * -46px))}.note-bottom{transform:translateY(calc(var(--p) * 36px))}
+.goal-ring{position:relative;border:0;background:conic-gradient(#84d6a0 calc(var(--pct, 70) * 1%), #1d3a29 0);isolation:isolate}
+.goal-ring::before{content:'';position:absolute;inset:3px;border-radius:50%;background:#12251b;z-index:-1}
+.goal-ring b{font:700 10px 'DM Sans',sans-serif;color:#a9e6b8}
+.practice-tile{transition:background .4s,border-color .4s,transform .4s}.practice-tile.lit{background:#1d4a30;border-color:#4f9a6c;transform:translateY(-2px)}
+.resume-line i{transition:width .15s linear}
+
+/* slot reels */
+.stats strong.slot{display:flex;justify-content:center;align-items:flex-start;height:1.15em;line-height:1.15;overflow:visible}
+.reel{display:inline-block;height:1.15em;overflow:hidden}
+.strip{display:block;will-change:transform}.strip i{display:block;height:1.15em;font-style:normal}
+
+/* reveal on scroll */
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+html.js .rv.in{opacity:1;transform:none}
+
+/* carousel */
+.carousel{position:relative}
+.ctrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;scroll-behavior:smooth;outline-offset:4px}
+.ctrack::-webkit-scrollbar{display:none}
+.ctrack>.card{flex:0 0 calc((100% - 28px) / 3);scroll-snap-align:start;min-height:230px;transition:opacity .4s,transform .4s,border-color .4s}
+.ctrack>.card.edge{opacity:.38;transform:scale(.97)}
+.cnav{display:flex;align-items:center;gap:16px;margin-top:10px}
+.ccount{font-size:12.5px;color:#8fa496;min-width:92px}
+.cdots{display:flex;gap:7px;flex:1;justify-content:center}
+.cdot{appearance:none;border:0;padding:0;width:8px;height:8px;border-radius:8px;background:#2f4c3a;cursor:pointer;transition:.3s}.cdot.on{background:var(--green);width:24px}
+.cbtns{display:flex;gap:8px}
+.cbtn{appearance:none;cursor:pointer;width:42px;height:42px;border-radius:50%;border:1px solid #3a5a46;background:#0f2418;color:var(--green);font:700 22px/1 'DM Sans',sans-serif}.cbtn:hover:not(:disabled){background:#173b28}.cbtn:disabled{opacity:.3;cursor:default}
+.cbtn:focus-visible,.cdot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.ctrack>.card{flex-basis:calc((100% - 14px) / 2)}}
+@media(max-width:600px){.ctrack>.card{flex-basis:86%}.ccount{display:none}.cdots{justify-content:flex-start}}
+
+/* engineering: rules light up as you reach them */
+html.js .band .list li{opacity:.22;transform:translateY(16px);border-left:2px solid transparent;padding-left:14px;transition:opacity .5s,transform .5s,border-color .4s,background .4s}
+html.js .band .list li.in{opacity:.62;transform:none}
+html.js .band .list li.hot{opacity:1;border-left-color:var(--green);background:linear-gradient(90deg,#1a3a28,transparent)}
+html.js .band .chip{opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s}
+html.js .band .chip.in{opacity:1;transform:none}
+
+/* roadmap: a line that fills as you scroll */
+.road-line{position:relative;height:34px;margin-bottom:12px}
+.road-line::before{content:'';position:absolute;left:16.67%;right:16.67%;top:16px;height:2px;background:#203a2b}
+.road-line .fill{position:absolute;left:16.67%;top:16px;height:2px;width:0;background:linear-gradient(90deg,var(--green),var(--gold))}
+.road-line .n{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#0f2418;border:2px solid #2f4c3a;transition:.4s}
+.road-line .n.on{background:var(--green);border-color:var(--green);box-shadow:0 0 0 6px #9bdcae22}
+html.js .road .card{opacity:.28;transform:translateY(20px);transition:opacity .6s,transform .6s,border-color .5s}
+html.js .road .card.in{opacity:1;transform:none;border-color:#3b6b50}
+@media(max-width:900px){.road-line{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html.js .rv,html.js .band .list li,html.js .band .chip,html.js .road .card{opacity:1!important;transform:none!important;transition:none!important}
+  .phone,.halo,.orbit,.note-top,.note-bottom{transform:none!important}
+  .ctrack{scroll-behavior:auto}
+}
+
+/* the rotating hero rings must never widen the page */
+body{overflow-x:clip}
+.hero{overflow-x:clip}

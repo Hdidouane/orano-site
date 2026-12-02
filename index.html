@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="scroll.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="wrap nav">
@@ -41,13 +43,13 @@
         <div class="phone-top"><span>9:41</span><span>● ● ●</span></div>
         <div class="phone-title-row"><span class="phone-brand">ORANO</span><span class="phone-lang">Italiano ⌄</span><span class="hamburger">☰</span></div>
         <div class="goal-card">
-          <div class="goal-row"><div class="goal-heading"><span class="goal-ring">70%</span><span>Today's goal</span></div><span class="skill" title="Listening, reading, speaking, writing"></span></div>
+          <div class="goal-row"><div class="goal-heading"><span class="goal-ring" id="h-ring"><b id="h-pct">70%</b></span><span>Today's goal</span></div><span class="skill" id="h-skill" title="Listening, reading, speaking, writing"></span></div>
           <div class="goal-sub">Determined</div>
-          <div class="goal-stats"><div><strong>·</strong><span>to review</span></div><div><strong>·</strong><span>new today</span></div><div><strong>·</strong><span>day streak</span></div></div>
+          <div class="goal-stats"><div><strong id="h-due">·</strong><span>to review</span></div><div><strong id="h-new">·</strong><span>new today</span></div><div><strong id="h-streak">·</strong><span>day streak</span></div></div>
           <span class="review-pill">Review</span>
         </div>
         <div class="phone-label">Continue</div>
-        <div class="resume"><span class="resume-play">▶</span><div class="resume-copy"><strong>Your recent video</strong><span>Resume where you left off</span><div class="resume-line"><i></i></div></div></div>
+        <div class="resume"><span class="resume-play">▶</span><div class="resume-copy"><strong>Your recent video</strong><span>Resume where you left off</span><div class="resume-line"><i id="h-resume"></i></div></div></div>
         <div class="phone-label">Practise</div>
         <div class="practice-grid"><div class="practice-tile"><span class="tile-icon">▶</span><b>Watch</b></div><div class="practice-tile"><span class="tile-icon">▣</span><b>Read</b></div><div class="practice-tile"><span class="tile-icon">♩</span><b>Speak</b></div><div class="practice-tile"><span class="tile-icon">✎</span><b>Write</b></div></div>
         <div class="phone-bottom"><span><b>▥</b>Statistics</span><span><b>⌂</b>Home</span><span><b>✓</b>Review</span></div>
@@ -58,10 +60,10 @@
   </section>
 
   <div class="trustline"><div class="wrap stats">
-    <div><strong>4</strong><span>skills practised daily:<br>listen, read, speak, write</span></div>
-    <div><strong>2</strong><span>languages working today,<br>built to add more</span></div>
-    <div><strong>300+</strong><span>automated tests<br>(unit, database and screen)</span></div>
-    <div><strong>17</strong><span>database versions,<br>migrated in place</span></div>
+    <div><strong class="slot" data-value="4">4</strong><span>skills practised daily:<br>listen, read, speak, write</span></div>
+    <div><strong class="slot" data-value="2">2</strong><span>languages working today,<br>built to add more</span></div>
+    <div><strong class="slot" data-value="300" data-suffix="+">300+</strong><span>automated tests<br>(unit, database and screen)</span></div>
+    <div><strong class="slot" data-value="17">17</strong><span>database versions,<br>migrated in place</span></div>
   </div></div>
 
   <section class="wrap section" id="demo">
@@ -171,7 +173,8 @@
 
   <section class="wrap section" id="features">
     <div class="section-head"><span class="eyebrow">What's built</span><h2>A full learning loop, on one phone.</h2><p>Everything below runs in the current prototype.</p></div>
-    <div class="grid3">
+    <div class="carousel" id="fcar" role="region" aria-roledescription="carousel" aria-label="Features">
+    <div class="ctrack" tabindex="0">
       <article class="card"><div class="sym">▶</div><h3>Learn from YouTube</h3><p>Videos play in YouTube's own embedded player with two-language subtitles beneath it. Known words are highlighted, and you can resume where you stopped.</p></article>
       <article class="card"><div class="sym">▧</div><h3>Words become flashcards</h3><p>Words are analysed on the device. The ones worth keeping are turned into cards with your own Gemini key: eight fields, an example sentence and a translation.</p></article>
       <article class="card"><div class="sym">↻</div><h3>Spaced-repetition review</h3><p>A review queue with a spaced-repetition scheduler. A card can replay the exact moment in the video where its word was heard.</p></article>
@@ -184,7 +187,8 @@
       <article class="card"><div class="sym">▨</div><h3>Pictures on cards</h3><p>Optional illustrations from Wikimedia, saved with their credit and licence. They are fetched only for cards that are about to be reviewed.</p></article>
       <article class="card"><div class="sym">文</div><h3>Many languages</h3><p>Italian is built in. Spanish is a downloadable language pack. The structure is made for more.</p></article>
       <article class="card"><div class="sym">⌂</div><h3>A home screen for the day</h3><p>Today's goal, what is due, the video you were watching and the four ways to practise, all in one place.</p></article>
-    </div>
+    </div></div>
+    <div class="cnav"><span class="ccount" id="ccount" aria-live="polite"></span><div class="cdots" id="cdots"></div><div class="cbtns"><button class="cbtn" id="cprev" type="button" aria-label="Previous features">‹</button><button class="cbtn" id="cnext" type="button" aria-label="Next features">›</button></div></div>
   </section>
 
   <section class="wrap section" id="how">
@@ -237,7 +241,8 @@
 
   <section class="wrap section" id="roadmap">
     <div class="section-head"><span class="eyebrow">Roadmap</span><h2>What's built, and what's only an idea.</h2><p>Plans are plans. Nothing in the last column exists yet.</p></div>
-    <div class="road">
+    <div class="road-line" id="rline" aria-hidden="true"><i class="fill"></i><span class="n" style="left:16.67%"></span><span class="n" style="left:50%"></span><span class="n" style="left:83.33%"></span></div>
+    <div class="road" id="road">
       <article class="card"><h3>Working now <span class="pill">Built</span></h3><p>YouTube learning, flashcards, review, EPUB reading, writing by ear, speaking, daily goals, Anki import, pictures, Italian and Spanish.</p></article>
       <article class="card"><h3>Next <span class="pill plan">Planned</span></h3><p>More languages (French, German, Portuguese, English and Dutch are candidates), Anki-style answer grades, reminders, and more polish across the screens.</p></article>
       <article class="card"><h3>Further ahead <span class="pill plan">Idea</span></h3><p>The same tools for other services such as podcasts and music, or series and films, only with each service's permission and within its rules. A website and server if the project is accepted for wider use.</p></article>
@@ -304,5 +309,6 @@
   <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></div>
 </div></footer>
 <script src="demos.js"></script>
+<script src="scroll.js"></script>
 </body>
 </html>
