@@ -30,7 +30,7 @@ jobs:
       - name: Prepare public site files
         run: |
           mkdir _site
-          cp *.html *.css *.js *.png _site/
+          cp *.html *.css *.js *.png *.jpg _site/
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:

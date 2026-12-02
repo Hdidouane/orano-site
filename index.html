@@ -67,29 +67,33 @@
   <section class="wrap section" id="demo">
     <div class="section-head"><span class="eyebrow">See it work</span><h2>Four ways to practise, shown live.</h2><p>These are small, made-up demos that follow how the real app behaves. No real videos or books are used. Try them.</p></div>
     <div class="tabs" role="tablist" aria-label="Demos">
-      <button class="tab" role="tab" id="tab-video" data-tab="video" aria-selected="true" aria-controls="panel-video">Watch → card</button>
+      <button class="tab" role="tab" id="tab-video" data-tab="video" aria-selected="true" aria-controls="panel-video">Watch → cards</button>
       <button class="tab" role="tab" id="tab-book" data-tab="book" aria-selected="false" aria-controls="panel-book" tabindex="-1">Read → card</button>
       <button class="tab" role="tab" id="tab-write" data-tab="write" aria-selected="false" aria-controls="panel-write" tabindex="-1">Write by ear</button>
       <button class="tab" role="tab" id="tab-speak" data-tab="speak" aria-selected="false" aria-controls="panel-speak" tabindex="-1">Speak: the candle</button>
     </div>
+    <p class="seen-line" id="seen-count" aria-live="polite">0 of 4 seen</p>
     <div class="stage">
 
       <div class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video">
         <div>
-          <div class="pipe" id="v-pipe" aria-label="Pipeline"><b>1 Watch</b>›<b>2 Collect</b>›<b>3 Pick a word</b>›<b>4 Card</b></div>
+          <div class="pipe" id="v-pipe" aria-label="Pipeline"><b>1 Watch</b>›<b>2 Candidates gather</b>›<b>3 Batch ready</b>›<b>4 Cards</b></div>
           <div class="vframe" role="img" aria-label="A made-up sunset video with a small boat"><div class="sun"></div><div class="sea"></div><div class="mast"></div><div class="sail"></div><div class="boat"></div><span class="badge">▶ Player</span><span class="fake">Made-up video</span><div class="vbar"><i id="v-bar"></i></div></div>
-          <div class="subs"><div id="v-subs" class="it" aria-live="polite"></div><div class="en">Today we learn how a language works.</div>
-            <div class="legend"><span><i style="background:#1f4d33"></i>already known</span><span><i style="box-shadow:inset 0 0 0 1px #6e5f2e"></i>new: tap it</span></div></div>
+          <div class="subs"><div id="v-subs" class="it" aria-live="off"></div><div class="en" id="v-en"></div>
+            <div class="legend"><span><i style="background:#1f4d33"></i>already known</span><span><i style="box-shadow:inset 0 0 0 1px #6e5f2e"></i>new: goes to the pool</span></div></div>
         </div>
         <div class="panel-copy">
-          <span class="caption-tag">Video → flashcard</span>
-          <h3>The subtitle becomes a card.</h3>
-          <p>Subtitles sit under the player, never over it. Words you know are marked. Pick a new one and Orano builds a card with the sentence you heard and a button to replay that moment.</p>
-          <div class="cardwrap"><div class="fcard" id="v-card"></div></div>
-          <p class="hint"><button class="btn-s" id="v-replay" type="button">↻ Replay</button> &nbsp;Tap “impariamo” or “lingua” too.</p>
+          <span class="caption-tag">Hands-free watching</span>
+          <h3>Just watch. Orano gathers the words.</h3>
+          <p>No tapping, no pausing. While you watch, Orano collects a pool of candidate words from the captions. When the pool is big enough, a batch becomes flashcards, each with a button to replay the moment it was heard.</p>
+          <div class="pool-head"><span>Candidate pool</span><b id="v-count">0 / 12</b></div>
+          <div class="pool" id="v-pool" aria-live="polite"></div>
+          <div class="minicards" id="v-cards"></div>
+          <p class="hint" id="v-note"></p>
+          <p class="hint"><button class="btn-s" id="v-replay" type="button">↻ Replay</button></p>
+          <button class="next-btn" type="button" data-next="book">Next: Read → card ›</button>
         </div>
       </div>
-
       <div class="panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book" hidden>
         <div>
           <div class="pipe"><b class="on">1 Read</b>›<b class="on">2 Tap a word</b>›<b class="on">3 Card with its sentence</b></div>
@@ -101,6 +105,7 @@
           <p>Open any EPUB from your bookshelf. Tap a word you don't know and it is kept with the sentence it came from. Pages you turn count toward the day's reading goal.</p>
           <div class="sheet" id="b-sheet"></div>
           <p class="hint"><button class="btn-s" id="b-replay" type="button">↻ Replay</button> &nbsp;Tap any dotted word.</p>
+          <button class="next-btn" type="button" data-next="write">Next: Write by ear ›</button>
         </div>
       </div>
 
@@ -121,6 +126,7 @@
           <div class="result" id="w-res" aria-live="polite"></div>
           <div class="score" id="w-score"></div>
           <div class="hint" id="w-cap" hidden></div>
+          <button class="next-btn" type="button" data-next="speak">Next: the candle ›</button>
         </div>
       </div>
 
@@ -156,6 +162,7 @@
           <div class="row-actions"><button class="btn-s solid" id="c-toggle" type="button">Start speaking</button><button class="btn-s" id="c-reset" type="button">Reset</button></div>
           <div class="lit" id="c-lit" aria-live="polite"></div>
           <p class="hint">No microphone is used here. It is only an animation.</p>
+          <button class="next-btn" type="button" data-next="video">Back to Watch ↺</button>
         </div>
       </div>
 
@@ -181,12 +188,27 @@
   </section>
 
   <section class="wrap section" id="how">
-    <div class="section-head"><span class="eyebrow">How it works</span><h2>From a video to a word you remember.</h2></div>
-    <div class="steps">
-      <article class="step"><span class="step-no">01 · WATCH OR READ</span><h3>Take in real content</h3><p>Play a YouTube video or open an EPUB. Captions and sentences are kept on the device.</p></article>
-      <article class="step"><span class="step-no">02 · COLLECT</span><h3>Find the useful words</h3><p>On-device language analysis finds each word, its base form and its type, and picks candidates in bounded batches.</p></article>
-      <article class="step"><span class="step-no">03 · MAKE CARDS</span><h3>Create flashcards</h3><p>Selected words go to Gemini with a short sentence and become complete cards, with the moment of hearing attached.</p></article>
-      <article class="step"><span class="step-no">04 · REMEMBER</span><h3>Review and practise</h3><p>Reviews are scheduled over time, and daily goals tie listening, reading, speaking and writing together.</p></article>
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>From a video to a word you remember.<br>Then back to the video.</h2><p>It is a loop, not a line: what you remember makes the next video easier to understand.</p></div>
+    <div class="loop-grid">
+      <div class="loop" id="loop" aria-label="The Orano learning loop">
+        <svg viewBox="0 0 360 360" aria-hidden="true">
+          <circle class="ring" cx="180" cy="180" r="130"/>
+          <path id="ringpath" class="ring-run" d="M180 50 A130 130 0 1 1 179.9 50"/>
+          <g class="chev"><path transform="translate(272 88) rotate(45)" d="M-5 -6 L5 0 L-5 6"/><path transform="translate(272 272) rotate(135)" d="M-5 -6 L5 0 L-5 6"/><path transform="translate(88 272) rotate(225)" d="M-5 -6 L5 0 L-5 6"/><path transform="translate(88 88) rotate(315)" d="M-5 -6 L5 0 L-5 6"/></g>
+          <circle class="runner" r="6"><animateMotion dur="12s" repeatCount="indefinite" rotate="auto"><mpath href="#ringpath"/></animateMotion></circle>
+        </svg>
+        <div class="lcenter"><b>Every day</b><span>a little more</span></div>
+        <button type="button" class="lnode" data-i="0" style="left:50%;top:14.4%" aria-label="Step 1: Watch or read"><span class="li">▶</span><span class="ll">Watch or read</span></button>
+        <button type="button" class="lnode" data-i="1" style="left:86.1%;top:50%" aria-label="Step 2: Collect"><span class="li">◎</span><span class="ll">Collect</span></button>
+        <button type="button" class="lnode" data-i="2" style="left:50%;top:86.1%" aria-label="Step 3: Make cards"><span class="li">▧</span><span class="ll">Make cards</span></button>
+        <button type="button" class="lnode" data-i="3" style="left:13.9%;top:50%" aria-label="Step 4: Remember"><span class="li">↻</span><span class="ll">Remember</span></button>
+      </div>
+      <ol class="llist" id="llist">
+        <li class="litem" data-i="0"><span class="lno">01</span><div><h3>Take in real content</h3><p>Play a YouTube video or open an EPUB. Captions and sentences are kept on the device.</p></div></li>
+        <li class="litem" data-i="1"><span class="lno">02</span><div><h3>Find the useful words</h3><p>On-device language analysis finds each word, its base form and its type, and gathers candidates in bounded batches.</p></div></li>
+        <li class="litem" data-i="2"><span class="lno">03</span><div><h3>Create flashcards</h3><p>A batch goes to Gemini with a short sentence and becomes complete cards, with the moment of hearing attached.</p></div></li>
+        <li class="litem" data-i="3"><span class="lno">04</span><div><h3>Review and practise</h3><p>Reviews are scheduled over time, and daily goals tie listening, reading, speaking and writing together. Then you press play again.</p></div></li>
+      </ol>
     </div>
   </section>
 
@@ -222,6 +244,13 @@
     </div>
   </section>
 
+  <section class="wrap section" id="more"><div class="more">
+    <span class="eyebrow">The sky is the limit</span>
+    <h2>Many more features are being crafted.</h2>
+    <p>Orano grows a little every week. New ways to practise, more languages, and smarter help are on the workbench right now. What you see here is the foundation, not the finish line.</p>
+    <div class="chips"><span class="chip">More languages</span><span class="chip">Anki-style answer grades</span><span class="chip">Reminders</span><span class="chip">New practice modes</span><span class="chip">…and what learners ask for</span></div>
+  </div></section>
+
   <section class="wrap section" id="oran"><div class="oran">
     <div>
       <span class="eyebrow">A quick homage</span>
@@ -229,16 +258,7 @@
       <p>Orano takes its name from Oran, the Mediterranean port city in north-west Algeria. Arabic, French and Spanish have all left their mark on its streets and its speech, and it is known as the birthplace of raï music. It is a city you get to know by listening.</p>
       <p>That is the idea behind the app: learn a language the way you would get to know a city, by listening to it.</p>
     </div>
-    <svg class="skyline" viewBox="0 0 600 380" role="img" aria-label="Illustration of a sunset over a bay, with a hill and a small fort">
-      <circle cx="400" cy="150" r="58" fill="#ffe3a8" opacity=".95"/>
-      <circle cx="400" cy="150" r="96" fill="#ffd28a" opacity=".18"/>
-      <path d="M0 232 L120 188 L210 214 L300 150 L390 226 L600 214 L600 250 L0 250Z" fill="#7d4a45" opacity=".55"/>
-      <path d="M0 250 L90 226 L170 196 L215 176 L260 196 L330 226 L420 250Z" fill="#3a2c3d"/>
-      <rect x="196" y="150" width="38" height="30" fill="#2b2133"/><rect x="204" y="134" width="22" height="18" fill="#2b2133"/><polygon points="204,134 215,120 226,134" fill="#2b2133"/>
-      <rect x="0" y="250" width="600" height="130" fill="#2a4a73"/>
-      <g stroke="#ffe3a8" stroke-width="3" opacity=".55" stroke-linecap="round"><line x1="360" y1="268" x2="440" y2="268"/><line x1="372" y1="284" x2="430" y2="284"/><line x1="384" y1="300" x2="420" y2="300"/></g>
-      <g stroke="#6f93c4" stroke-width="2" opacity=".5" stroke-linecap="round"><line x1="40" y1="280" x2="120" y2="280"/><line x1="150" y1="310" x2="260" y2="310"/><line x1="470" y1="330" x2="570" y2="330"/></g>
-    </svg>
+    <figure class="oran-photo"><img src="oran.jpg" alt="Oran seen from above: the bay and port, the city climbing the hillside, and the white dome and bell tower of Santa Cruz in the foreground" width="2000" height="1124" loading="lazy"><figcaption>Oran, from the heights of Santa Cruz.</figcaption></figure>
   </div></section>
 
   <section class="wrap" id="about"><div class="about">

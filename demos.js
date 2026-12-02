@@ -9,15 +9,30 @@
   function clear(group) { (timers[group] || []).forEach(clearTimeout); timers[group] = []; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  /* ---------- tabs ---------- */
-  var starters = {};
-  var stoppers = {};
+  /* ---------- tabs: rotate by themselves until the visitor takes over ---------- */
+  var order = ['video', 'book', 'write', 'speak'];
+  var label = { video: 'Watch → cards', book: 'Read → card', write: 'Write by ear', speak: 'Speak: the candle' };
+  var dwell = { video: 21000, book: 11000, write: 12000, speak: 12000 };
+  var starters = {}, stoppers = {};
   var tabs = $$('.tab'), panels = $$('.panel');
+  var seen = {}, userControl = false, current = null;
+  var seenEl = $('#seen-count');
+
+  function paintSeen() {
+    var n = Object.keys(seen).length;
+    if (seenEl) seenEl.textContent = n >= 4 ? 'You have seen all four. Take any of them for a spin.' : n + ' of 4 seen · ' + (userControl ? 'choose any tab' : 'they rotate on their own, or pick one');
+    tabs.forEach(function (t) { t.classList.toggle('seen', !!seen[t.dataset.tab]); });
+  }
   function select(name, focus) {
+    clear('rot');
+    started = true;
+    current = name; seen[name] = true;
     tabs.forEach(function (t) {
       var on = t.dataset.tab === name;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
+      t.classList.toggle('rotating', on && !userControl && !reduced);
+      t.style.setProperty('--dwell', dwell[name] + 'ms');
       if (on && focus) t.focus();
     });
     panels.forEach(function (p) {
@@ -26,69 +41,85 @@
       var key = p.id.replace('panel-', '');
       if (on) { starters[key] && starters[key](); } else { stoppers[key] && stoppers[key](); }
     });
+    paintSeen();
+    if (!userControl && !reduced) {
+      later('rot', function () { if (!userControl) select(order[(order.indexOf(name) + 1) % 4]); }, dwell[name]);
+    }
   }
+  function takeOver() { if (userControl) return; userControl = true; clear('rot'); tabs.forEach(function (t) { t.classList.remove('rotating'); }); paintSeen(); }
+
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(t.dataset.tab); });
+    t.addEventListener('click', function () { userControl = true; select(t.dataset.tab); });
     t.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
-      e.preventDefault();
+      e.preventDefault(); userControl = true;
       select(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true);
     });
+  });
+  /* any touch of the stage means the visitor is exploring: stop rotating */
+  $('.stage').addEventListener('pointerdown', takeOver);
+  $('.stage').addEventListener('keydown', takeOver);
+  $$('.next-btn').forEach(function (b) {
+    b.addEventListener('click', function () { userControl = true; select(b.dataset.next); $('#demo').scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); });
   });
 
   function wordsHtml(tokens) {
     return tokens.map(function (t) {
       if (!t.k) return esc(t.t) + ' ';
-      return '<button type="button" class="w ' + (t.k === 'known' ? 'known' : 'new') + '" data-w="' + esc(t.id || t.t.toLowerCase()) + '"' + (t.k === 'known' ? ' tabindex="-1"' : '') + '>' + esc(t.t) + '</button>';
+      return '<button type="button" class="w ' + (t.k === 'known' ? 'known' : 'new') + '" data-w="' + esc(t.id || t.t.toLowerCase()) + '" tabindex="-1">' + esc(t.t) + '</button>';
     }).join(' ');
   }
 
-  /* ---------- 1. video to card ---------- */
-  var V = {
-    tokens: [
-      { t: 'Oggi', k: 'known' }, { t: 'impariamo', k: 'new', id: 'impariamo' }, { t: 'come', k: 'known' },
-      { t: 'funziona', k: 'new', id: 'funziona' }, { t: 'una', k: 'known' }, { t: 'lingua', k: 'new', id: 'lingua' }
-    ],
-    dict: {
-      impariamo: { w: 'imparare', ty: 'verb', en: 'to learn', ex: 'Oggi impariamo come funziona una lingua.', tr: 'Today we learn how a language works.', at: '0:02' },
-      funziona: { w: 'funzionare', ty: 'verb', en: 'to work, to function', ex: 'Oggi impariamo come funziona una lingua.', tr: 'Today we learn how a language works.', at: '0:03' },
-      lingua: { w: 'lingua', ty: 'noun, feminine', en: 'language; tongue', ex: 'Oggi impariamo come funziona una lingua.', tr: 'Today we learn how a language works.', at: '0:04' }
-    }, user: false
-  };
-  var vSubs = $('#v-subs'), vCard = $('#v-card'), vBar = $('#v-bar'), vPipe = $$('#v-pipe b');
-  vSubs.innerHTML = wordsHtml(V.tokens);
+  /* ---------- 1. watch hands-free: candidate pool, then cards ---------- */
+  var VS = [
+    { it: [['Oggi', 0], ['impariamo', 'imparare'], ['come', 0], ['funziona', 'funzionare'], ['una', 0], ['lingua', 'lingua']], en: 'Today we learn how a language works.' },
+    { it: [['Ascolta', 'ascoltare'], ['le', 0], ['parole', 'parola'], ['e', 0], ['segui', 'seguire'], ['il', 0], ['ritmo', 'ritmo']], en: 'Listen to the words and follow the rhythm.' },
+    { it: [['Il', 0], ['mare', 0], ['è', 0], ['calmo', 'calmo'], ['e', 0], ['il', 0], ['cielo', 'cielo'], ['è', 0], ['chiaro', 'chiaro']], en: 'The sea is calm and the sky is clear.' },
+    { it: [['Domani', 0], ['torniamo', 'tornare'], ['a', 0], ['casa', 0], ['con', 0], ['gli', 0], ['amici', 'amico']], en: 'Tomorrow we are going home with our friends.' }
+  ];
+  var VCARDS = [
+    { w: 'tornare', en: 'to return, to come back', s: 'Domani torniamo a casa con gli amici.', at: '0:11' },
+    { w: 'cielo', en: 'sky', s: 'Il mare è calmo e il cielo è chiaro.', at: '0:08' },
+    { w: 'ritmo', en: 'rhythm', s: 'Ascolta le parole e segui il ritmo.', at: '0:05' }
+  ];
+  var vSubs = $('#v-subs'), vEn = $('#v-en'), vBar = $('#v-bar'), vPool = $('#v-pool'), vCount = $('#v-count'), vCards = $('#v-cards'), vPipe = $$('#v-pipe b'), vNote = $('#v-note');
+  var VTOTAL = 12;
   function pipe(n) { vPipe.forEach(function (b, i) { b.classList.toggle('on', i <= n); }); }
-  function vShow(id) {
-    var d = V.dict[id]; if (!d) return;
-    $$('.w', vSubs).forEach(function (b) { b.classList.toggle('sel', b.dataset.w === id); });
-    vCard.classList.remove('show');
-    void vCard.offsetWidth;
-    vCard.innerHTML = '<div class="fw">' + esc(d.w) + '</div><div class="ft">' + esc(d.ty) + '</div>' +
-      '<div class="fields row"><small>Meaning</small>' + esc(d.en) + '</div>' +
-      '<div class="fields row"><small>Where you met it</small><em>' + esc(d.ex) + '</em></div>' +
-      '<div class="fields row"><small>Translation</small>' + esc(d.tr) + '</div>' +
-      '<div class="fields"><span class="moment">▶ Replay the moment · ' + esc(d.at) + '</span></div>';
-    requestAnimationFrame(function () { vCard.classList.add('show'); });
-    pipe(3);
+  function vCaption(i) {
+    var s = VS[i];
+    vSubs.innerHTML = s.it.map(function (p) { return '<span class="w ' + (p[1] ? 'new' : 'known') + '">' + esc(p[0]) + '</span>'; }).join(' ');
+    vEn.textContent = s.en;
+  }
+  function vAddChips(i) {
+    VS[i].it.filter(function (p) { return p[1]; }).forEach(function (p, k) {
+      later('v', function () {
+        var c = document.createElement('span'); c.className = 'chip-w'; c.textContent = p[1]; vPool.appendChild(c);
+        vCount.textContent = vPool.children.length + ' / ' + VTOTAL;
+      }, 500 + k * 420);
+    });
   }
   function vRun() {
-    clear('v'); V.user = false;
-    vCard.classList.remove('show'); vCard.innerHTML = '';
-    $$('.w', vSubs).forEach(function (b) { b.classList.remove('sel'); });
-    pipe(0);
-    vBar.style.transition = 'none'; vBar.style.width = '0';
-    void vBar.offsetWidth;
-    vBar.style.transition = 'width 9s linear'; vBar.style.width = '100%';
-    later('v', function () { pipe(1); }, 1500);
-    later('v', function () { if (!V.user) { pipe(2); vShow('funziona'); } }, 3200);
-    later('v', function () { if (!V.user) vRun(); }, 11500);
+    clear('v');
+    vPool.innerHTML = ''; vCards.innerHTML = ''; vCount.textContent = '0 / ' + VTOTAL; vNote.textContent = 'Nothing to tap: the pool fills while you watch.';
+    vSubs.innerHTML = ''; vEn.textContent = ''; pipe(0);
+    vBar.style.transition = 'none'; vBar.style.width = '0'; void vBar.offsetWidth;
+    vBar.style.transition = 'width 12.5s linear'; vBar.style.width = '100%';
+    var step = 3100;
+    VS.forEach(function (_, i) {
+      later('v', function () { vCaption(i); pipe(i === 0 ? 0 : 1); vAddChips(i); }, 600 + i * step);
+    });
+    later('v', function () { pipe(2); vNote.textContent = 'Pool is big enough: a batch is sent to make cards.'; $$('.chip-w', vPool).forEach(function (c) { c.classList.add('sent'); }); }, 600 + 4 * step);
+    later('v', function () {
+      pipe(3); vNote.textContent = 'Cards ready. Each one can replay the moment it was heard.';
+      vCards.innerHTML = VCARDS.map(function (c) {
+        return '<div class="mini"><b>' + esc(c.w) + '</b> <span>' + esc(c.en) + '</span><em>' + esc(c.s) + '</em><i>▶ replay · ' + esc(c.at) + '</i></div>';
+      }).join('');
+      $$('.mini', vCards).forEach(function (m, k) { setTimeout(function () { m.classList.add('show'); }, 120 + k * 260); });
+    }, 600 + 4 * step + 1500);
+    later('v', function () { vRun(); }, 600 + 4 * step + 9000);
   }
-  vSubs.addEventListener('click', function (e) {
-    var b = e.target.closest('.w.new'); if (!b) return;
-    V.user = true; clear('v'); vBar.style.transition = 'none'; vShow(b.dataset.w);
-  });
-  $('#v-replay').addEventListener('click', vRun);
+  $('#v-replay').addEventListener('click', function () { takeOver(); vRun(); });
   starters.video = vRun; stoppers.video = function () { clear('v'); };
 
   /* ---------- 2. book to card ---------- */
@@ -106,6 +137,7 @@
   var bTok1 = [{ t: 'Il', k: 'known' }, { t: 'vecchio', k: 'known' }, { t: 'pescatore', k: 'new', id: 'pescatore' }, { t: 'guardava', k: 'new', id: 'guardava' }, { t: 'il', k: 'known' }, { t: 'mare', k: 'known' }, { t: 'ogni', k: 'known' }, { t: 'mattina,', k: 'known' }, { t: 'aspettando', k: 'new', id: 'aspettando' }, { t: 'il', k: 'known' }, { t: 'vento.', k: 'new', id: 'vento' }];
   var bTok2 = [{ t: 'Il', k: 'known' }, { t: 'vento', k: 'known' }, { t: 'non', k: 'known' }, { t: 'arrivava', k: 'new', id: 'arrivava' }, { t: 'mai', k: 'known' }, { t: 'prima', k: 'known' }, { t: 'di', k: 'known' }, { t: 'mezzogiorno.', k: 'new', id: 'mezzogiorno' }];
   bText.innerHTML = '<p>' + wordsHtml(bTok1) + '</p><p>' + wordsHtml(bTok2) + '</p>';
+  $$('.w.new', bText).forEach(function (b) { b.tabIndex = 0; });
   function bShow(id) {
     var d = B.dict[id]; if (!d) return;
     $$('.w', bText).forEach(function (b) { b.classList.toggle('sel', b.dataset.w === id); });
@@ -129,7 +161,7 @@
     var b = e.target.closest('.w.new'); if (!b) return;
     B.user = true; clear('b'); bShow(b.dataset.w);
   });
-  $('#b-replay').addEventListener('click', bRun);
+  $('#b-replay').addEventListener('click', function () { takeOver(); bRun(); });
   starters.book = bRun; stoppers.book = function () { clear('b'); };
 
   /* ---------- 3. writing by ear ---------- */
@@ -138,8 +170,8 @@
   function norm(s) { return s.toLowerCase().replace(/[.,;:!?¿¡"“”]/g, '').split(/\s+/).filter(Boolean); }
   function wListen() {
     wWave.classList.add('on');
-    clear('w');
-    later('w', function () { wWave.classList.remove('on'); }, 2800);
+    clear('wl');
+    later('wl', function () { wWave.classList.remove('on'); }, 2800);
     try {
       if ('speechSynthesis' in window) {
         speechSynthesis.cancel();
@@ -165,7 +197,7 @@
     wCap.hidden = false;
   }
   function wReset() {
-    clear('w'); wInput.value = ''; wRes.innerHTML = ''; wScore.textContent = ''; wCap.hidden = true; wWave.classList.remove('on');
+    clear('w'); clear('wl'); wInput.value = ''; wRes.innerHTML = ''; wScore.textContent = ''; wCap.hidden = true; wWave.classList.remove('on');
     try { speechSynthesis && speechSynthesis.cancel(); } catch (e) { }
   }
   function wExample() {
@@ -178,14 +210,16 @@
   }
   $('#w-listen').addEventListener('click', wListen);
   $('#w-check').addEventListener('click', wCheck);
-  $('#w-example').addEventListener('click', wExample);
+  $('#w-example').addEventListener('click', function () { takeOver(); wExample(); });
   wInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') wCheck(); });
-  starters.write = function () { wReset(); }; stoppers.write = function () { wReset(); };
+  /* when the tabs rotate by themselves, the example plays itself */
+  starters.write = function () { wReset(); if (!userControl) later('w', wExample, 700); };
+  stoppers.write = function () { wReset(); };
 
   /* ---------- 4. speaking candle ---------- */
   var S = { sec: 0, goal: 30, talking: false, t: null, auto: false };
   var cStage = $('#c-stage'), cMeter = $('#c-meter'), cTimer = $('#c-timer'), cLit = $('#c-lit'), cBtn = $('#c-toggle');
-  cMeter.innerHTML = new Array(12).join('<i></i>');
+  cMeter.innerHTML = new Array(13).join('<i></i>');
   $$('i', cMeter).forEach(function (el, i) { el.style.animationDelay = (i * 0.07) + 's'; });
   function fmt(n) { return Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2); }
   function cPaint() {
@@ -207,15 +241,33 @@
   }
   cBtn.addEventListener('click', function () { S.auto = true; S.talking ? cStop() : cStart(); });
   $('#c-reset').addEventListener('click', function () { cStop(); S.sec = 0; cPaint(); });
-  starters.speak = function () { if (!S.auto) { S.auto = true; S.sec = 0; later('c', cStart, 400); } else { cPaint(); } };
+  starters.speak = function () { cStop(); S.sec = 0; later('c', cStart, 400); };
   stoppers.speak = function () { clear('c'); cStop(); };
   cPaint();
 
-  /* start first demo only when the section is on screen */
+  /* ---------- the learning loop: highlights each step in turn, forever ---------- */
+  (function () {
+    var nodes = $$('.lnode'), items = $$('.litem'), box = $('#loop'), i = 0, t = null, paused = false;
+    if (!nodes.length) return;
+    function show(n) { i = n; nodes.forEach(function (e, k) { e.classList.toggle('on', k === n); }); items.forEach(function (e, k) { e.classList.toggle('on', k === n); }); }
+    function tick() { if (!paused) show((i + 1) % nodes.length); }
+    function start() { if (reduced || t) return; t = setInterval(tick, 3000); }
+    show(0);
+    nodes.concat(items).forEach(function (e) {
+      e.addEventListener('click', function () { show(+e.dataset.i); });
+      e.addEventListener('pointerenter', function () { paused = true; });
+      e.addEventListener('pointerleave', function () { paused = false; });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : (clearInterval(t), t = null); }, { threshold: .25 }).observe(box);
+    } else { start(); }
+  })();
+
+  /* start the first demo only when the section is on screen */
   var started = false;
   function go() { if (started) return; started = true; select('video'); }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { go(); ob.disconnect(); } }, { threshold: .15 }).observe($('#demo'));
   } else { go(); }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { started = true; }); });
+  paintSeen();
 })();
