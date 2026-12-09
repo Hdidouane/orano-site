@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1a">
+  <meta name="description" content="RTS0 is a mobile real-time strategy game built solo in Unity 6 by Abdelaziz Sami Khaldi: the goals, the development journey, and the AI-assisted, automated workflow behind it.">
+  <title>RTS0: a real-time strategy game for one thumb</title>
+  <link rel="icon" href="orano-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rts0/rts0.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="rts">
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="RTS0 top">⚔&nbsp;RTS0</a>
+  <nav class="nav-links" aria-label="Page navigation">
+    <a href="#goals">Goals</a><a href="#journey">Journey</a><a href="#workflow">Workflow</a><a href="#design">Design</a><a href="#roadmap">Roadmap</a>
+    <a class="nav-cta" href="index.html">← Orano</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap rhero">
+    <div>
+      <a class="back" href="index.html#news">← Back to Orano news</a><br><br>
+      <span class="eyebrow">Game project · Unity 6 · solo · prototype</span>
+      <h1>Command an army<br><em>with one thumb.</em></h1>
+      <p class="hero-copy">RTS0 is a real-time strategy game made for phones from the first line of code. Build a base, gather gold, wood and crystal, raise heroes and lead an army, with controls designed for a touchscreen instead of squeezed down from a mouse and keyboard.</p>
+      <div class="actions">
+        <a class="button primary" href="#journey">Follow the journey ↓</a>
+        <a class="button ghost" href="#workflow">How it's made</a>
+      </div>
+      <p class="micro">A work in progress, started in December 2026. Not released. Everything shown is a prototype.</p>
+    </div>
+    <div class="rhero-media">
+      <div class="rglow"></div>
+      <div class="land"><img src="rts0/phone.webp" alt="RTS0 running on an Android phone: a blue-roofed town hall, workers at a gold mine, a barracks under construction, pine forests and the build menu" width="1600" height="738"></div>
+      <p class="land-cap">The first build on a real phone, running at 60 fps.</p>
+    </div>
+  </section>
+
+  <div class="trustline"><div class="wrap stats">
+    <div><strong>4</strong><span>factions planned:<br>two human, undead, orcs</span></div>
+    <div><strong>3</strong><span>resources: gold, wood<br>and crystal, plus food</span></div>
+    <div><strong>20/s</strong><span>deterministic simulation<br>ticks, integer maths only</span></div>
+    <div><strong>44</strong><span>automated rule tests,<br>run headless</span></div>
+  </div></div>
+
+  <!-- GOALS -->
+  <section class="wrap section" id="goals">
+    <div class="section-head"><span class="eyebrow">The goals</span><h2>The depth of the classic PC strategy games, made for a phone.</h2><p>The references are the strategy games that shaped the genre, such as Warcraft III, Age of Empires and Armies of Exigo. The question is whether that depth can live on a touchscreen without losing anything that matters.</p></div>
+    <div class="goals">
+      <article class="card"><div class="sym">☝</div><h3>Controls come first</h3><p>Every feature is judged by one test: does it work with one thumb on a phone? Touch targets are at least 9 mm, and gestures are tested on the device, not in the editor.</p><span class="tag">Principle 1</span></article>
+      <article class="card"><div class="sym">♜</div><h3>Real strategic depth</h3><p>Three resources that run out, food and upkeep tax, heroes that level to 10, units that level up, walls and gates, and armor and attack types that counter each other.</p><span class="tag">Gameplay</span></article>
+      <article class="card"><div class="sym">⚖</div><h3>Fair and replayable</h3><p>The simulation is deterministic: the same commands always give the same match. That makes replays, automated tests and multiplayer possible without a rewrite.</p><span class="tag">Engineering</span></article>
+      <article class="card"><div class="sym">⚑</div><h3>Skirmish and LAN first</h3><p>Launch focuses on skirmish against AI and local-network multiplayer, with AI filling empty slots. Online play and a story campaign come once the core is polished.</p><span class="tag">Scope</span></article>
+      <article class="card"><div class="sym">🃏</div><h3>Your army, your loadout</h3><p>Before a match you choose which units each building offers, like a loadout in a shooter. Each unit card has one alternative, such as swapping the knight for a gladiator.</p><span class="tag">Signature idea</span></article>
+      <article class="card"><div class="sym">✦</div><h3>An original world</h3><p>No assets, names or designs from any existing franchise. Every model, texture and sound is logged with its source and licence before it enters the game.</p><span class="tag">Rule</span></article>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="wrap section" id="journey" style="padding-top:20px">
+    <div class="section-head"><span class="eyebrow">The journey</span><h2>From a first slice to a clean foundation.</h2><p>RTS0 moves in short, tested steps. These are the milestones so far, and what each one taught.</p></div>
+    <ol class="tl">
+      <li>
+        <span class="tl-date">2 December 2026</span>
+        <h3>A first playable skirmish slice</h3>
+        <div class="tl-body solo"><div>
+          <p>The project began as a quick test of scope: a full Humans-versus-Undead skirmish, about 3,400 lines of C# in 16 files, built from code at runtime with placeholder shapes.</p>
+          <ul>
+            <li>Workers, construction, training queues, rally points and towers.</li>
+            <li>Heroes with three abilities each, reaching level 10 and revived at an altar.</li>
+            <li>Neutral camps guarding mines, fog of war, a minimap and a victory screen.</li>
+            <li>An AI opponent that runs its economy, follows a build order and attacks in growing waves.</li>
+          </ul>
+          <p class="lesson"><b>Lesson:</b> a lot of game can be written quickly, but the simulation used floating-point maths, so it could never be fully deterministic across devices. That decided the architecture of everything that followed.</p>
+        </div></div>
+      </li>
+      <li>
+        <span class="tl-date">3 to 5 December</span>
+        <h3>Phone builds and a first character</h3>
+        <div class="tl-body solo"><div>
+          <p>The slice went onto an Android phone, the first footman was modelled in Blender through seven versions with simple rigid-part animation, and the project got its rules: an asset policy, a clean-build check and a written overview.</p>
+          <p class="lesson"><b>Lesson:</b> licences are decided when an asset is created, not before release. Every asset now gets a provenance entry the moment it is made.</p>
+        </div></div>
+      </li>
+      <li>
+        <span class="tl-date">6 to 7 December</span>
+        <h3>RTS0: a clean restart and a design bible</h3>
+        <div class="tl-body"><div>
+          <p>RTS0 started over with a new core. The game's direction moved into a living design bible: linked notes in Obsidian, edited on phone and PC, covering the economy, buildings, units, combat, controls, HUD, look and sound for all four factions.</p>
+          <ul>
+            <li>27 open design questions written down, then answered and folded into the rules.</li>
+            <li>The map's art generated in Blender straight from the simulation's own map data.</li>
+            <li>The first RTS0 build on the phone, at a steady 60 fps.</li>
+          </ul>
+        </div><figure><img src="rts0/map-overview.webp" alt="Overview render of the first RTS0 test map: a grass field framed by pine forests, rock walls, gold mines and two bases" width="1280" height="720" loading="lazy"><figcaption>The first test map, rendered in Blender from the simulation's map file.</figcaption></figure></div>
+      </li>
+      <li>
+        <span class="tl-date">8 December</span>
+        <h3>A deterministic engine and the economy</h3>
+        <div class="tl-body"><div>
+          <p>The heart of RTS0 is a simulation with no engine code in it at all: plain C#, integer maths only, a fixed 20 ticks a second, and every action sent as a command. A test proves that the same commands always produce the same state.</p>
+          <ul>
+            <li>Economy milestone: gold, wood and crystal; mines that run out; trees that fall and leave a trunk; farms and food; an upkeep tax above 50 and 80 food; repair and a 50 % refund on cancel.</li>
+            <li>A Human HUD with a slide-out build semicircle, and training by pressing a building and dragging out.</li>
+          </ul>
+        </div><figure><img src="rts0/resources.webp" alt="Low-poly resource models: six pine trees, a stump, a gold mine and a crystal source" width="1280" height="720" loading="lazy"><figcaption>Resource models made procedurally by a Blender script.</figcaption></figure></div>
+      </li>
+      <li>
+        <span class="tl-date">8 to 9 December</span>
+        <h3>The footman pipeline</h3>
+        <div class="tl-body"><div>
+          <p>The first real unit became a test of the whole art pipeline: concept sheets from a locally run, openly licensed image model; image-to-3D tests to compare tools; then a hand-built faceted low-poly footman with a 22-bone rig and keyframed animations.</p>
+          <p>One rule came out of it: faces are hidden on purpose. A closed helmet, a kettle hat or a thick beard covers the mouth, so no unit needs lip sync for its voice lines.</p>
+        </div><figure><img src="rts0/footman-model.webp" alt="The low-poly footman model: closed helmet, blue tabard, sword and a blue heater shield" width="560" height="660" loading="lazy"><figcaption>The game footman, as seen from the RTS camera angle.</figcaption></figure></div>
+      </li>
+      <li class="next">
+        <span class="tl-date">Next</span>
+        <h3>Controls from the bible</h3>
+        <div class="tl-body solo"><div>
+          <p>Single tap to select, tap nothing to deselect, two fingers to box-select and zoom, tap to move with an X mark, double tap to attack-move. Then the HUD layout, map 1, building damage stages, and on to heroes, walls, levelling units, more factions and LAN.</p>
+        </div></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="wrap" id="workflow"><div class="rband">
+    <span class="eyebrow">How it's made</span>
+    <h2>A studio of one, with an AI crew.</h2>
+    <p>RTS0 is built with Claude Code as the main assistant, connected through MCP (Model Context Protocol) servers to the tools a game studio uses: Blender, Unity, local image and 3D generators, and sound generation. I set the direction and approve each step. The assistant does the repetitive work, and automated checks catch what it gets wrong.</p>
+
+    <div class="arch" aria-label="Workflow: design bible, then Claude Code with MCP tools, then automated tests and phone playtests">
+      <div class="abox"><b>Design bible</b><span>Obsidian notes, edited on phone and PC</span></div>
+      <div class="aarrow"><i>→</i>diffed &amp;<br>sorted</div>
+      <div class="abox core"><b>Claude Code + MCP</b><span>plans, code, art and audio through connected tools</span></div>
+      <div class="aarrow"><i>→</i>checked<br>by</div>
+      <div class="abox"><b>Tests &amp; phone</b><span>headless tests, scripted playtests, builds on the device</span></div>
+    </div>
+
+    <ol class="rmap" style="margin-top:28px">
+      <li class="done"><span class="no">01</span><div><b>Design in the bible.</b> Ideas land in an Inbox note from my phone. The assistant compares the vault with the last copy it reviewed, sorts new ideas into the right pages, writes open questions, and records every change in a dated changelog.</div><span class="st">Obsidian</span></li>
+      <li class="done"><span class="no">02</span><div><b>Plan, then approve.</b> Each feature starts as a plan in the repository. Nothing that deletes, replaces or adds a dependency happens without my approval, and work is committed in small, named milestones.</div><span class="st">Git</span></li>
+      <li class="done"><span class="no">03</span><div><b>Code with a test for every rule.</b> Every simulation rule gets an automated test. Two checks must always pass: an AI-versus-AI match that runs to the end without errors, and a hash proving the same commands give the same state.</div><span class="st">Unity · C#</span></li>
+      <li class="done"><span class="no">04</span><div><b>Art from scripts and local generators.</b> Blender is driven through its MCP server and by headless Python scripts: the map is built from the simulation's map file, resources and HUD icons are generated procedurally. Concept art comes from ComfyUI running on my own GPU with an Apache-2.0 model, cutouts from BiRefNet, and image-to-3D tests from TripoSG and Hunyuan3D, also run locally.</div><span class="st">Blender · ComfyUI</span></li>
+      <li class="done"><span class="no">05</span><div><b>Sound on demand.</b> Sound effects are generated through the ElevenLabs MCP server, then cleaned in Audacity. Free-plan clips are marked prototype-only, to be replaced before any release.</div><span class="st">ElevenLabs</span></li>
+      <li class="done"><span class="no">06</span><div><b>Drive the editor, build, play on the phone.</b> The Unity Editor is driven from the command line to compile, run tests, enter Play Mode and take screenshots. Editor scripts run scripted playtests and build the Android APK, which is installed on the phone, where the controls are judged.</div><span class="st">Unity · adb</span></li>
+      <li class="done"><span class="no">07</span><div><b>Log every asset.</b> Each model, texture, image and sound gets a row with its source, prompt or seed, and licence. The release gate is simple: no prototype-only row may ship.</div><span class="st">Provenance</span></li>
+    </ol>
+
+    <ul class="rlist">
+      <li><b>Automated:</b> 44 headless rule tests, determinism checks, AI-versus-AI soak matches, scripted playtests, map and resource art regenerated from data, HUD textures generated by script, and APK builds.</li>
+      <li><b>Local first:</b> image, mesh and speech tools run on my own PC and GPU where possible, with workflow files, prompts and seeds saved beside each result so any asset can be made again.</li>
+      <li><b>Human in the loop:</b> game direction, every design answer, the look of each unit and every approval stay with me. The assistant proposes; I decide.</li>
+      <li><b>Same habits as Orano:</b> measure before building, keep a restore point before risky work, and report what was verified and what was not.</li>
+    </ul>
+    <div class="chips">
+      <span class="chip">Unity 6 · C#</span><span class="chip">Claude Code</span><span class="chip">MCP servers</span><span class="chip">Blender + Python</span><span class="chip">ComfyUI · FLUX.2 klein 4B</span><span class="chip">BiRefNet</span><span class="chip">TripoSG · Hunyuan3D (tests)</span><span class="chip">Material Maker</span><span class="chip">ElevenLabs</span><span class="chip">Audacity</span><span class="chip">Obsidian</span><span class="chip">Unity Test Framework</span><span class="chip">Android · adb</span>
+    </div>
+  </div></section>
+
+  <!-- ART -->
+  <section class="wrap section" id="art">
+    <div class="section-head"><span class="eyebrow">Look</span><h2>Faceted, bold, readable from above.</h2><p>Stylized low-poly with clean faceted planes and strong silhouettes that read from an angled RTS camera. Warm materials (stone, timber, metal, glowing runes) and blue as the team colour on banners, roofs, shields and tabards.</p></div>
+    <div class="gallery">
+      <figure><img src="rts0/footman-model.webp" alt="The low-poly footman model" width="560" height="660" loading="lazy"><figcaption>The in-game footman: faceted mesh, 22-bone rig.</figcaption></figure>
+      <figure><img src="rts0/resources.webp" alt="Procedural trees, gold mine and crystal source" width="1280" height="720" loading="lazy"><figcaption>Procedural resources from one Blender script.</figcaption></figure>
+      <figure><img src="rts0/map-overview.webp" alt="Overview of the first test map" width="1280" height="720" loading="lazy"><figcaption>Map 1, the test reference: small, two players.</figcaption></figure>
+    </div>
+    <div class="steps-art" aria-label="Character pipeline"><span>Brief &amp; rules</span><span>Concept sheets</span><span>Face &amp; distance tests</span><span>Image-to-3D comparison</span><span>Low-poly model</span><span>Rig</span><span>Animations</span><span>Unity import check</span><span>Phone review</span></div>
+  </section>
+
+  <!-- DESIGN -->
+  <section class="wrap section" id="design" style="padding-top:20px">
+    <div class="section-head"><span class="eyebrow">Game design</span><h2>Rules written before they are built.</h2><p>Every number below lives in the design bible. Change it there, and it changes in the game.</p></div>
+    <div class="pillars">
+      <article class="card"><div class="sym">⛏</div><h3>Economy</h3>
+        <ul><li>Start with 300 gold, 200 wood, 150 crystal and 10 food.</li><li>Each base has 3 gold mines (8,000 each) and 1 crystal source (6,000).</li><li>Workers carry 10 gold or wood, or 6 crystal, which is slower to harvest.</li><li>Upkeep: above 50 food, gold and crystal are taxed 30 %; above 80 food, 60 %. Wood is never taxed.</li></ul>
+        <table class="ectable"><thead><tr><th>Unit / building</th><th>Gold</th><th>Wood</th><th>Crystal</th><th>Food</th></tr></thead><tbody>
+          <tr><td>Worker</td><td>50</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Footman</td><td>100</td><td>20</td><td>0</td><td>2</td></tr><tr><td>Archer</td><td>120</td><td>30</td><td>0</td><td>2</td></tr><tr><td>Farm</td><td>60</td><td>40</td><td>0</td><td>+10</td></tr><tr><td>Temple of Heroes</td><td>200</td><td>50</td><td>100</td><td></td></tr></tbody></table>
+      </article>
+      <article class="card"><div class="sym">☝</div><h3>Touch controls</h3>
+        <ul><li>An empty mode always exists: tap nothing to clear the selection.</li><li>Two fingers apart select everything between them; a two-finger swipe zooms.</li><li>Press a building and drag out: its units fan out in a semicircle, release on one to train it.</li><li>Workers build the same way, from a hammer button or by sliding from it.</li><li>A rally flag on a mine or tree sends new workers straight to work.</li></ul></article>
+      <article class="card"><div class="sym">♛</div><h3>Units and heroes</h3>
+        <ul><li>Ground and air units; armor and attack types that counter each other.</li><li>Up to 2 heroes, level 10, a new skill each level, revived at their altar at the same level.</li><li>Cavalry-type units level up three times and change their look at level 3.</li><li>Each unit has a unique idle, a unique death, and ten voice lines.</li></ul></article>
+      <article class="card"><div class="sym">⌂</div><h3>Buildings and walls</h3>
+        <ul><li>Three construction stages from a shared foundation, with dust while building.</li><li>Fire spreads as a building is damaged: at 75 %, 40 % and 20 %.</li><li>Town Hall upgrades through 3 levels, unlocking buildings and upgrades.</li><li>Walls unique to each faction; any straight segment can become a gate that opens for your units only.</li></ul></article>
+    </div>
+    <h3 style="margin:46px 0 16px;font-size:24px">Four factions</h3>
+    <div class="factions">
+      <article class="card faction" style="--c:#4f86ff"><span class="pill">In progress</span><h3>Humans</h3><p>The first faction. Peasant, footman, crossbow archer, knight (or gladiator), mage, a dwarf riding a giant eagle, and a catapult.</p></article>
+      <article class="card faction" style="--c:#7fd0a0"><span class="pill plan">Planned</span><h3>Undead</h3><p>Undead, zombie or alien creatures: the exact theme is still open.</p></article>
+      <article class="card faction" style="--c:#d96a5a"><span class="pill plan">Planned</span><h3>Rival Humans</h3><p>A second human faction, opposed to the first, different in both look and play style.</p></article>
+      <article class="card faction" style="--c:#c9a04a"><span class="pill plan">Planned</span><h3>Orcs</h3><p>Orcs of our own: designed to look like no other franchise's orcs.</p></article>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="wrap section" id="roadmap" style="padding-top:20px">
+    <div class="section-head"><span class="eyebrow">Roadmap</span><h2>Step by step, each one tested.</h2><p>Plans are plans: only the first two steps exist today.</p></div>
+    <ol class="rmap">
+      <li class="done"><span class="no">0</span><div><b>Core.</b> Simulation, one map, three unit types, town hall, barracks and temple, a simple AI, touch and mouse controls, HUD.</div><span class="st">Done</span></li>
+      <li class="done"><span class="no">1</span><div><b>Economy.</b> Gold, wood, crystal, mines that run out, trees, farms and food, upkeep tax, repair, cancel refund.</div><span class="st">Done</span></li>
+      <li class="now"><span class="no">2</span><div><b>Controls from the bible.</b> Tap select and deselect, two-finger box and zoom, move with an X mark, double-tap attack-move, rally flags.</div><span class="st">Next</span></li>
+      <li><span class="no">3</span><div><b>HUD layout.</b> Quarter circle bottom left, stats and 16 portraits bottom middle, tabs and minimap top left, resources top right.</div><span class="st">Planned</span></li>
+      <li><span class="no">4</span><div><b>Map 1.</b> Small, two players: the reference map for testing.</div><span class="st">Planned</span></li>
+      <li><span class="no">5</span><div><b>Building visuals.</b> Three construction stages and fire at 75, 40 and 20 %.</div><span class="st">Planned</span></li>
+      <li><span class="no">6</span><div><b>Depth and players.</b> Walls and gates, heroes, levelling units, loadouts, more factions, LAN multiplayer. Later: online play and a story campaign.</div><span class="st">Planned</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="about"><div class="rabout">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2 style="font-size:36px;line-height:1.12;margin:16px 0">Built by Abdelaziz Sami Khaldi.</h2>
+      <p>RTS0 is my second solo project, next to the language app Orano. Both follow the same habits: decide the rules first, measure before building, automate the checks, and judge the result on a real phone.</p>
+    </div>
+    <div class="links">
+      <a href="index.html">Orano, my language app <span>→</span></a>
+      <a href="mailto:aeaziz.skh@gmail.com">Email me <span>↗</span></a>
+      <a href="https://github.com/hdidouane">GitHub <span>↗</span></a>
+    </div>
+  </div></section>
+</main>
+
+<footer class="wrap footer"><div class="footer-inner">
+  <a class="brand" href="#top">⚔&nbsp;RTS0</a>
+  <p>© 2026 Abdelaziz Sami Khaldi · A prototype in development, not released. All art shown is original or made with openly licensed tools.</p>
+  <div class="footer-links"><a href="index.html">Orano</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<script>
+(function(){var els=document.querySelectorAll('.section-head,.rband,.tl>li,.gallery figure,.goals .card,.pillars .card,.factions .card,.rmap li,.rabout');
+if(!('IntersectionObserver' in window)){return;}
+els.forEach(function(e){e.classList.add('rv');});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e);});})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071810">
-  <meta name="description" content="Orano is an Android app that turns video, books and conversation into daily language practice. A solo project: Kotlin, Jetpack Compose, Room, on-device NLP and Gemini.">
+  <meta name="description" content="Orano is an Android app that turns video, podcasts, books and conversation into daily language practice. A solo project: Kotlin, Jetpack Compose, Room, on-device NLP and Gemini.">
   <title>Orano: language practice from your everyday</title>
   <link rel="icon" href="orano-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="demos.css">
   <link rel="stylesheet" href="scroll.css">
+  <link rel="stylesheet" href="podcast.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="wrap nav">
   <a class="brand" href="#top" aria-label="Orano home"><img class="brand-mark" src="orano-mark.png" alt="">ORANO</a>
   <nav class="nav-links" aria-label="Main navigation">
-    <a href="#demo">See it work</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#engineering">Engineering</a><a href="#roadmap">Roadmap</a>
+    <a href="#news">News</a><a href="#demo">See it work</a><a href="#podcasts">Podcasts</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#engineering">Engineering</a><a href="#roadmap">Roadmap</a>
     <a class="nav-cta" href="#about">About ↗</a>
   </nav>
 </header>
@@ -29,7 +30,7 @@
     <div>
       <span class="eyebrow">Android app · solo project · prototype</span>
       <h1>Your language,<br>in your <em>everyday.</em></h1>
-      <p class="hero-copy">Orano turns the videos you watch, the books you read and the conversations you practise into one daily routine: collect the words that matter, review them over time, and practise all four skills.</p>
+      <p class="hero-copy">Orano turns the videos you watch, the podcasts you listen to, the books you read and the conversations you practise into one daily routine: collect the words that matter, review them over time, and practise all four skills.</p>
       <div class="actions">
         <a class="button primary" href="#features">See what's built ↗</a>
         <a class="button ghost" href="#engineering">How it's engineered</a>
@@ -65,6 +66,22 @@
     <div><strong class="slot" data-value="300" data-suffix="+">300+</strong><span>automated tests<br>(unit, database and screen)</span></div>
     <div><strong class="slot" data-value="17">17</strong><span>database versions,<br>migrated in place</span></div>
   </div></div>
+
+  <section class="wrap news" id="news" aria-labelledby="news-title">
+    <div class="news-head"><div><span class="eyebrow">Quick news</span><h2 id="news-title">What's new</h2></div></div>
+    <div class="news-grid">
+      <a class="news-item" href="#podcasts">
+        <span class="news-icon" aria-hidden="true">🎙</span>
+        <span><span class="news-date">December 2026 · Orano update</span><h3>Podcasts arrive in Orano</h3><p>Stream Italian podcasts with captions written on the phone itself, word by word, as you listen.</p></span>
+        <span class="news-go" aria-hidden="true">↓</span>
+      </a>
+      <a class="news-item game" href="rts0.html">
+        <span class="news-icon" aria-hidden="true">⚔</span>
+        <span><span class="news-date">December 2026 · New project</span><h3>RTS0: a strategy game for one thumb</h3><p>My second solo project: a mobile real-time strategy game in Unity. The journey so far and its goals.</p></span>
+        <span class="news-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
 
   <section class="wrap section" id="demo">
     <div class="section-head"><span class="eyebrow">See it work</span><h2>Four ways to practise, shown live.</h2><p>These are small, made-up demos that follow how the real app behaves. No real videos or books are used. Try them.</p></div>
@@ -171,6 +188,47 @@
     </div>
   </section>
 
+  <section class="wrap section" id="podcasts">
+    <div class="pod">
+      <div class="pod-copy">
+        <div class="section-head" style="margin-bottom:18px"><span class="eyebrow">New in December 2026</span><h2>Podcasts, captioned on your phone.<span class="pod-new">New</span></h2>
+        <p>Home's <b>Watch</b> tile is now <b>Listen</b>: YouTube and podcasts side by side. Pick an Italian show, press play, and Orano writes the captions as you go, on the phone itself, with no server and no account.</p></div>
+        <ul class="pod-points">
+          <li><span aria-hidden="true">≋</span><div><b>Speech recognition on the device.</b> A compact Whisper model (whisper.cpp) runs inside the app and transcribes in 30-second windows, a few minutes ahead of where you are listening.</div></li>
+          <li><span aria-hidden="true">Aa</span><div><b>Captions you can learn from.</b> The current sentence shows large between the one before and the one after. The spoken word is underlined, and every word is coloured by how well you know it. Tap a sentence to jump to it.</div></li>
+          <li><span aria-hidden="true">♡</span><div><b>A podcast home.</b> For you, Following and Liked tabs; a show page with a one-minute sample, a "slow speech" label for learners and a picture for every episode.</div></li>
+          <li><span aria-hidden="true">⏵</span><div><b>Keeps playing in your pocket.</b> A proper media player: background playback, lock-screen controls, and a notification that shows the sentence being heard.</div></li>
+          <li><span aria-hidden="true">⇄</span><div><b>Streamed, not downloaded.</b> Episodes stream from the publisher. One temporary copy is shared by the player and the transcriber, and there is no download button.</div></li>
+        </ul>
+        <p class="pod-status"><b>Status:</b> in testing on the prototype, Italian first. Next: words heard in podcasts become flashcards, the same way they do for videos.</p>
+      </div>
+      <div class="pmock" id="pmock" aria-label="Animated mock-up of the podcast captions screen, with made-up sentences">
+        <div class="halo"></div>
+        <div class="pphone"><div class="pscreen">
+          <div class="ptop"><span>9:41</span><span>Listen · Podcasts</span></div>
+          <div class="pep"><span class="pthumb" aria-hidden="true"></span><div><strong>Il porto di mattina</strong><span>Made-up episode · Italian · slow speech</span></div></div>
+          <div class="pmodes" aria-hidden="true"><b>Read</b><b class="on">Captions</b></div>
+          <div class="pcaps" aria-live="off">
+            <p class="pcap prev"></p>
+            <p class="pcap cur"></p>
+            <p class="pcap next"></p>
+          </div>
+          <div class="pbar" aria-hidden="true"><i class="ahead"></i><i class="played"></i></div>
+          <div class="prow"><span class="t-now">0:12</span><span>captions ready ahead</span></div>
+          <div class="pctl"><span aria-hidden="true">↺10</span><button class="pp" type="button" aria-label="Pause the demo">❚❚</button><span aria-hidden="true">10↻</span></div>
+          <div class="plegend"><span><i style="background:#9bdcae"></i>known</span><span><i style="background:#e2c46f"></i>learning</span><span><i style="background:#e9f3ec"></i>new</span><span><i style="background:#d5b45a;height:3px"></i>spoken now</span></div>
+        </div></div>
+        <p class="pnote">Illustrative mock-up · made-up text · no audio</p>
+      </div>
+    </div>
+    <div class="pod-facts">
+      <article class="card"><strong>Measured first</strong><p>Before any podcast code was written, test runs answered the open questions: which model, which phones, and whether streaming is safe.</p></article>
+      <article class="card"><strong>12.7 %</strong><p>Word disagreement of the chosen model with the largest Whisper model, on seven real Italian episodes. The smaller option was at 25.2 %.</p></article>
+      <article class="card"><strong>15 to 17 s</strong><p>To caption each 30 seconds of audio inside the app on a Galaxy S24 Ultra: faster than listening.</p></article>
+      <article class="card"><strong>96 of 96</strong><p>Episodes from 33 Italian shows that allowed streaming by byte range, so the player can seek without a full download.</p></article>
+    </div>
+  </section>
+
   <section class="wrap section" id="features">
     <div class="section-head"><span class="eyebrow">What's built</span><h2>A full learning loop, on one phone.</h2><p>Everything below runs in the current prototype.</p></div>
     <div class="carousel" id="fcar" role="region" aria-roledescription="carousel" aria-label="Features">
@@ -179,6 +237,7 @@
       <article class="card"><div class="sym">▧</div><h3>Words become flashcards</h3><p>Words are analysed on the device. The ones worth keeping are turned into cards with your own Gemini key: eight fields, an example sentence and a translation.</p></article>
       <article class="card"><div class="sym">↻</div><h3>Spaced-repetition review</h3><p>A review queue with a spaced-repetition scheduler. A card can replay the exact moment in the video where its word was heard.</p></article>
       <article class="card"><div class="sym">🔥</div><h3>A review gauge that reacts</h3><p>A liquid gauge fills as you review, and burns through different kinds of fire as your streak grows. Short cheers pop up for runs of good answers, tuned for sessions of tens or thousands of cards.</p></article>
+      <article class="card"><div class="sym">🎙</div><h3>Podcasts with live captions <span class="tag" style="margin:0 0 0 6px">New</span></h3><p>Stream Italian podcasts while Whisper, running on the phone, writes the captions a few minutes ahead. Background playback and lock-screen controls included.</p></article>
       <article class="card"><div class="sym">▤</div><h3>EPUB reading</h3><p>A bookshelf and reader for your own EPUB books. Tap a word to keep it, and cards remember the sentence you found it in.</p></article>
       <article class="card"><div class="sym">✎</div><h3>Writing by ear</h3><p>A short passage replays with captions hidden. Type what you hear and it is checked against the captions.</p></article>
       <article class="card"><div class="sym">♩</div><h3>Speaking companion</h3><p>Hold a spoken conversation with a live voice partner, with a candle that tracks the time you speak.</p></article>
@@ -232,10 +291,11 @@
         <li><b>Private by design.</b> No accounts, no server, no ads, no analytics. Your data stays on the phone, and your Gemini key is stored encrypted there, never in the app or its source.</li>
         <li><b>Tested at three levels.</b> Unit tests for the logic, instrumented tests for the database and repositories, and screen tests for the main flows.</li>
         <li><b>Safe changes.</b> Data is backed up before risky work, and on-device tests are run so they never wipe the app's data.</li>
+        <li><b>AI-assisted, human-approved.</b> Built with Claude Code and MCP tools: test spikes before each feature, a written plan and an approval gate before building, a restore point before risky work, and every change checked on a real phone over adb.</li>
       </ul>
     </div>
     <div class="chips">
-      <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Navigation Compose</span><span class="chip">Room</span><span class="chip">DataStore</span><span class="chip">WebView + JavaScript bridge</span><span class="chip">YouTube IFrame player</span><span class="chip">Chaquopy + spaCy (on-device NLP)</span><span class="chip">Gemini REST + Gemini Live</span><span class="chip">OkHttp</span><span class="chip">SM-2 scheduling</span><span class="chip">JUnit + instrumented + Compose UI tests</span>
+      <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Navigation Compose</span><span class="chip">Room</span><span class="chip">DataStore</span><span class="chip">WebView + JavaScript bridge</span><span class="chip">YouTube IFrame player</span><span class="chip">Chaquopy + spaCy (on-device NLP)</span><span class="chip">Gemini REST + Gemini Live</span><span class="chip">whisper.cpp (on-device speech recognition)</span><span class="chip">MediaSession + foreground playback</span><span class="chip">OkHttp</span><span class="chip">SM-2 scheduling</span><span class="chip">JUnit + instrumented + Compose UI tests</span><span class="chip">Claude Code + MCP</span>
     </div>
   </div></section>
 
@@ -243,9 +303,9 @@
     <div class="section-head"><span class="eyebrow">Roadmap</span><h2>What's built, and what's only an idea.</h2><p>Plans are plans. Nothing in the last column exists yet.</p></div>
     <div class="road-line" id="rline" aria-hidden="true"><i class="fill"></i><span class="n" style="left:16.67%"></span><span class="n" style="left:50%"></span><span class="n" style="left:83.33%"></span></div>
     <div class="road" id="road">
-      <article class="card"><h3>Working now <span class="pill">Built</span></h3><p>YouTube learning, flashcards, review, EPUB reading, writing by ear, speaking, daily goals, Anki import, pictures, Italian and Spanish.</p></article>
-      <article class="card"><h3>Next <span class="pill plan">Planned</span></h3><p>More languages (French, German, Portuguese, English and Dutch are candidates), Anki-style answer grades, reminders, and more polish across the screens.</p></article>
-      <article class="card"><h3>Further ahead <span class="pill plan">Idea</span></h3><p>The same tools for other services such as podcasts and music, or series and films, only with each service's permission and within its rules. A website and server if the project is accepted for wider use.</p></article>
+      <article class="card"><h3>Working now <span class="pill">Built</span></h3><p>YouTube learning, podcasts with on-device captions (in testing), flashcards, review, EPUB reading, writing by ear, speaking, daily goals, Anki import, pictures, Italian and Spanish.</p></article>
+      <article class="card"><h3>Next <span class="pill plan">Planned</span></h3><p>Flashcards from the words heard in podcasts, more podcast languages, more languages overall (French, German, Portuguese, English and Dutch are candidates), Anki-style answer grades, reminders, and more polish across the screens.</p></article>
+      <article class="card"><h3>Further ahead <span class="pill plan">Idea</span></h3><p>The same tools for other services such as music, or series and films, only with each service's permission and within its rules. A website and server if the project is accepted for wider use.</p></article>
     </div>
   </section>
 
@@ -258,7 +318,7 @@
       <span role="listitem" class="fly hot" style="left:52%;top:4%;--d:11s;--dl:-3s">📺 More media outlets</span>
       <span role="listitem" class="fly hot" style="left:30%;top:30%;--d:10s;--dl:-5s">🌍 More languages</span>
       <span role="listitem" class="fly hot" style="left:66%;top:34%;--d:12s;--dl:-2s">🎚 Anki-style answer grades</span>
-      <span role="listitem" class="fly mid" style="left:4%;top:44%;--d:13s;--dl:-6s">🎙 Podcasts</span>
+      <span role="listitem" class="fly mid" style="left:4%;top:44%;--d:13s;--dl:-6s">🎧 Podcast dictation</span>
       <span role="listitem" class="fly mid" style="left:36%;top:56%;--d:11s;--dl:-1s">🎵 Songs and lyrics</span>
       <span role="listitem" class="fly mid" style="left:70%;top:62%;--d:14s;--dl:-7s">🎬 Series and films</span>
       <span role="listitem" class="fly dim" style="left:14%;top:74%;--d:12s;--dl:-4s">📰 News and articles</span>
@@ -269,7 +329,7 @@
       <span role="listitem" class="fly dim" style="left:56%;top:92%;--d:12s;--dl:-5s">📚 Shared word lists</span>
       <span role="listitem" class="fly dim" style="left:28%;top:8%;--d:16s;--dl:-11s">✨ …and what learners ask for</span>
     </div>
-    <p class="fine">Ideas, not promises. Services such as music, podcasts, series and films would be added only with their permission and within their rules.</p>
+    <p class="fine">Ideas, not promises. Services such as music, series and films would be added only with their permission and within their rules.</p>
   </div></section>
 
   <section class="wrap section" id="oran"><div class="oran">
@@ -310,5 +370,6 @@
 </div></footer>
 <script src="demos.js"></script>
 <script src="scroll.js"></script>
+<script src="podcast.js"></script>
 </body>
 </html>
