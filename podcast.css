@@ -2,7 +2,7 @@
 .news{padding:46px 0 0}
 .news-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
 .news-head h2{font-size:22px;margin:8px 0 0;letter-spacing:-.02em}
-.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .news-item{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:#0d2117;transition:border-color .25s,transform .25s,background .25s}
 .news-item:hover{border-color:#4a6c56;background:#10271b;transform:translateY(-2px)}
 .news-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -13,6 +13,8 @@
 .news-item p{margin:0;color:#a6b7ab;font-size:13.5px;line-height:1.5}
 .news-go{color:var(--green);font-size:20px;transition:transform .25s}.news-item:hover .news-go{transform:translateX(4px)}
 .news-item.game .news-go{color:#8fb6ff}
+.news-item.machine .news-icon{background:linear-gradient(140deg,#8a1f26,#4e1216);border-color:#a3363c}
+.news-item.machine .news-go{color:#ff8a8a}
 
 /* ---- podcasts section ---- */
 .pod{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}

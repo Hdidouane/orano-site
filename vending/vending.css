@@ -1,0 +1,37 @@
+/* Vending machine page: reuses rts0.css layout, swaps the palette to machine red and steel */
+body.rts.vend{--green:#ff8a8a;--gold:#e8474f;--deep:#101114;--line:#2c2f36;background:var(--deep)}
+.vend h1 em{color:var(--gold)}
+.vend .button.primary{background:var(--gold);color:#fff}.vend .button.primary:hover{background:#ff5f67}
+.vend .button.ghost{border-color:#3d4049;color:#e6e7ea}
+.vend .card,.vend .gallery figure,.vend .lesson{background:#17191e;border-color:#2c2f36}
+.vend .trustline{background:#14161a;border-color:var(--line)}
+.vend .rband{background:#16181d;border-color:#2c2f36}
+.vend .rmap li{background:#14161a;border-color:#2c2f36}
+.vend .rmap li.now{border-color:#a3363c;background:#1c1416}
+.vend .rmap li.now .st{border-color:#a3363c}
+.vend .rmap li.done .st{border-color:#6e2a2e}
+.vend .ectable th,.vend .ectable td{border-top-color:#2c2f36}
+.vend .rlist li{border-top-color:#2a2d33}
+.vend .links a{background:#14161a;border-color:#2c2f36}.vend .links a:hover{border-color:#a3363c}
+.vend .tl figure img{border-color:#2c2f36}
+.vend .rglow{background:radial-gradient(circle,#7a1e2488,transparent 70%)}
+
+.vhero-media{position:relative;isolation:isolate}
+.vhero-media .frame{background:#f4f4f2;border-radius:28px;padding:22px;box-shadow:0 40px 80px #0009;transform:rotate(-1deg);max-width:440px;margin:0 auto}
+.vhero-media img{display:block;width:100%;height:auto}
+.light{background:#f4f4f2!important}
+.light img{border-radius:8px}
+.video{margin:0;background:#17191e;border:1px solid #2c2f36;border-radius:20px;padding:12px}
+.video video{display:block;width:100%;height:auto;border-radius:12px;background:#1b1d21}
+.video figcaption{font-size:12px;color:#8a8f99;margin-top:8px}
+.coins{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.coins span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 14px Manrope,sans-serif;color:#2b2210;background:radial-gradient(circle at 35% 30%,#f6e3a1,#c9a24a 70%);box-shadow:inset 0 -3px 0 #0003}
+.coins span.bi{background:radial-gradient(circle at 35% 30%,#eef0f2,#a8adb5 70%)}
+.vgrid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:900px){.vgrid2{grid-template-columns:1fr}}
+.vend .gallery{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.vend .gallery figure{display:flex;flex-direction:column;justify-content:space-between}
+.vend .gallery img{max-height:520px;object-fit:contain}
+.cfd-age img{max-height:620px;object-fit:contain;background:#fff}
+@media(max-width:900px){.vend .gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.vend .gallery{grid-template-columns:1fr}}
